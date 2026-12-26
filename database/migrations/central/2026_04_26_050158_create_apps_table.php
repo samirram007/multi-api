@@ -12,7 +12,7 @@ return new class extends Migration {
 
     public function up(): void
     {
-        Schema::create('apps', function (Blueprint $table) {
+        Schema::connection('central')->create('apps', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
             $table->string('code')->unique();
@@ -28,6 +28,6 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('apps');
+        Schema::connection('central')->dropIfExists('apps');
     }
 };
